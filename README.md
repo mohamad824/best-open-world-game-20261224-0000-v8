@@ -19,10 +19,17 @@ WASD move, Space jump, Shift sprint, E interact/mount, Tab inventory, M map, Q d
 
 Five biomes: Emerald Pine Forest, Golden Meadow, Amber Desert, Snow Mountains, Turquoise Coast. Golden route connects settlements. River flows from snow peaks to sea. Dirt paths connect near settlements. Five landmarks with shrine lights. Procedural terrain seeded for deterministic world. Enhanced vertex colours with height/slope noise patches, dirt path brown, sand shore, rock strata bands, snow height. CanvasTexture speckle repeat on terrain for richer ground detail. Richer vertex colors: grass light/dark noise patches, dirt path brown, sand shore, rock slope grey-brown strata bands, snow height. Procedural CanvasTexture speckle repeat on terrain material. Vegetation: instanced pine + round trees + palms coast + cactus desert; grass tufts instanced thousands with wind sway via material onBeforeCompile time uniform (expose HD.envTime); flowers, bushes, mushrooms, rocks varied. Dense near settlements/paths. Village props: houses tiled roofs glowing windows doors chimneys, fences, well, cart, lanterns emissive+few PointLights, wooden bridge posts+rails over river, beacon tower, stone ruins, cave mouth. Reuse existing settlement builder, add detail meshes. Water: transparent animated waves, specular glitter, foam bank strip, waterfall+spray particles near village if feasible.
 
-## Rendering v7 (honest claims)
+## Rendering v8 (honest claims)
 
 Full 3D environment rendered with Three.js r125 WebGL:
-- **Instanced vegetation** — pine, round trees, palms, cactus, bushes, mushrooms, grass, flowers, rocks via InstancedMesh with distance LOD
+- **Sunset sky shader** — procedural gradient sky with sun disc/halo and stars
+- **Sculpted vertex-color ground** — biome vertex colours with noise patches and CanvasTexture speckle
+- **River shader + arched bridge** — animated water with specular glitter and arched stone bridge
+- **Detailed village + windmill** — houses, fences, well, cart, lanterns, beacon tower, stone ruins, windmill
+- **Instanced grass/flowers** — instanced grass tufts and flower clusters with distance LOD
+- **Layered mountains** — distant mountain cones with snow caps and midground hills
+- **Volcanic boss arena** — lava, obsidian, crystals around the boss
+- **Instanced vegetation** — pine, round trees, palms, cactus, bushes, mushrooms, rocks via InstancedMesh with distance LOD
 - **Village props** — houses, fences, well, cart, lanterns, bridge, beacon tower, stone ruins
 - **Water** — MeshPhongMaterial transparent animated waves with Phong specular glitter and foam bank strip
 - **Sky gradient** — procedural shader sky gradient with weather states and vignette overlay
@@ -31,7 +38,8 @@ Full 3D environment rendered with Three.js r125 WebGL:
 - **Terrain vertex colors** — biome vertex colours (grass/dirt/sand/rock/snow) with noise patches and CanvasTexture speckle
 - **ACES filmic tone mapping** (renderer.toneMapping = THREE.ACESFilmicToneMapping)
 - **sRGB output encoding** (renderer.outputEncoding = THREE.sRGBEncoding)
-- **Not claimed**: bloom, godrays, volumetric clouds, Android 60fps
+- **Vignette grading** — screen-space vignette overlay
+- **Not claimed**: bloom, DOF, 60fps Android
 - **Coverage**: cover, boss, map, inventory, forest, snow, mobile scenes
 
 ### Camera Parameters (shot mode)

@@ -82,3 +82,6 @@ The project uses a single global `window.HD` namespace to share state between al
 - **Cover**: Camera 12 units in front of hero, height ground+3.0, look at hero ground+1.7. Hero left-center 3/4 face visible stride, horse beside, dirt path foreground corner -> bridge over river midground, village lit windows+beacon right, pines+snow mountains background, dusk gradient+clouds, grass/flowers foreground corners. Title big top, HUD edges, quest panel smaller.
 - **Boss**: Camera 45 units from golem, height ground+10, look at golem ground+4. Full body in frame.
 - **Map**, **Inventory**, **Forest**, **Snow**, **Mobile**: Fixed camera positions with HUD state tweaks.
+### v8 Art Module
+
+- `game/src/art-v8.js` — v8 art direction module: shot dioramas, deterministic seeded scene dressing.

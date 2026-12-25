@@ -72,7 +72,8 @@ var shotCam = null; // {pos, look} explicit shot camera override
     HD.inventory.init();
     HD.hud.init(container, camera, renderer);
     HD.audio.init();
-    HD.save.init();
+    HD.save.init()
+		if (window.HD && HD.artV8 && HD.artV8.init) { try { HD.artV8.init(scene, camera, renderer); } catch (e) {} };
 
     // deterministic wildlife / enemies / bosses
     HD.creatures.spawnDeer(-300, 100);
@@ -109,7 +110,6 @@ var shotCam = null; // {pos, look} explicit shot camera override
       var ts = document.getElementById('title-screen');
       if (ts) ts.style.display = 'none';
     }
-
     // autotest result target
     var ar = document.createElement('div');
     ar.id = 'autotest-result';
@@ -545,6 +545,8 @@ if (mode === 'cover') {
     if (ribbon) ribbon.style.display = (mode === 'cover') ? '' : 'none';
     var compassEl = document.getElementById('compass');
     if (compassEl) compassEl.style.display = (mode === 'cover') ? 'none' : '';
+    var ac = (window.HD && HD.artV8 && HD.artV8.setupShot) ? HD.artV8.setupShot(mode) : null;
+    if (ac) { shotCam = ac; }
   }
 
   // ------------------------------------------------------------------ input
@@ -732,6 +734,7 @@ if (mode === 'cover') {
       input.dodge = !!(p.buttons[1] && p.buttons[1].pressed);
     })();
     HD.sky.update(dt);
+		if (window.HD && HD.artV8 && HD.artV8.update) { try { HD.artV8.update(dt, elapsed); } catch (e) {} }
     HD.terrain.update(HD.hero.position.x, HD.hero.position.z);
     HD.hero.update(dt, input, camera, HD.terrain);
     HD.combat.update(dt, input, HD.hero, HD.creatures, camera);

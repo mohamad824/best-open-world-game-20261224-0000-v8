@@ -479,7 +479,7 @@ var HD = window.HD || (window.HD = {});
         cArr[i] += Math.sin(this.timeOfDay * 1.5 + i) * 0.5;
         cArr[i + 2] += Math.cos(this.timeOfDay * 1.0 + i) * 0.5;
         var brightness = 0.5 + 0.5 * Math.abs(Math.sin(this.timeOfDay * 3));
-        this.campfireSparks.material.color.setHSV(0.08, 1, brightness);
+        this.campfireSparks.material.color.setHSL(0.08, 1, brightness);
       }
       if (this.campfireSparks.geometry.attributes.position) this.campfireSparks.geometry.attributes.position.needsUpdate = true;
     },
